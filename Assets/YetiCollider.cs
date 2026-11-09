@@ -10,10 +10,14 @@ public class YetiCollider : MonoBehaviour
     public Transform skierCamera;
     private Controls playerControls;
 
+    public AudioClip roar;
+    private AudioSource audioSource;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         playerControls = skier.GetComponent<Controls>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -34,6 +38,11 @@ public class YetiCollider : MonoBehaviour
             skier.transform.position = new Vector2(this.transform.position.x, this.transform.position.y + 1);
 
             playerControls.inputEnabled = false;
+
+            if (audioSource.isPlaying == false)
+            {
+                audioSource.PlayOneShot(roar);
+            }
         }
     }
 }
