@@ -13,6 +13,9 @@ public class YetiCollider : MonoBehaviour
     public AudioClip roar;
     private AudioSource audioSource;
 
+    public float aggressiveDistance = 6f;
+    private Vector2 direction;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -23,7 +26,16 @@ public class YetiCollider : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (skier.transform.position.y < this.transform.position.y + aggressiveDistance)
+        {
+            direction = new Vector2(1, 0);
 
+            direction.Normalize();
+
+            transform.Translate(direction * speed * Time.deltaTime);
+
+            animator.SetFloat("peed", speed);
+        }
     }
 
     void OnCollisionEnter2D(Collision2D collision)
@@ -43,6 +55,7 @@ public class YetiCollider : MonoBehaviour
             {
                 audioSource.PlayOneShot(roar);
             }
+            speed = 0;
         }
     }
 }
