@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class YetiCollider : MonoBehaviour
 {
@@ -16,6 +17,10 @@ public class YetiCollider : MonoBehaviour
     public float aggressiveDistance = 6f;
     private Vector2 direction;
 
+    // Behaviors
+    public bool followPlayer = false;
+    public bool moveDownRight = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -28,6 +33,18 @@ public class YetiCollider : MonoBehaviour
     {
         if (skier.transform.position.y < this.transform.position.y + aggressiveDistance)
         {
+            if (followPlayer)
+            {
+                direction = skier.transform.position - this.transform.position;
+            }
+            else if(moveDownRight)
+            {
+                direction = new Vector2(1, -1);
+            }
+            else
+            {
+                direction = new Vector2(1, 0);
+            }
             direction = new Vector2(1, 0);
 
             direction.Normalize();
@@ -56,6 +73,13 @@ public class YetiCollider : MonoBehaviour
                 audioSource.PlayOneShot(roar);
             }
             speed = 0;
+
+            Invoke("RestartScene". 5f);
         }
+    }
+    void RestartScene()
+    {
+        // Restart the game based on current scene
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
