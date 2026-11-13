@@ -74,7 +74,7 @@ public class YetiCollider : MonoBehaviour
             }
             speed = 0;
 
-            Invoke("RestartScene". 5f);
+            Invoke("RestartScene", 3f);
         }
     }
     void RestartScene()
