@@ -18,7 +18,7 @@ public class VolumeManager : MonoBehaviour
         }
     }
 
-    void ChangeVolume()
+    public void ChangeVolume()
     {
         AudioListener.volume = volumeSlider.value;
         Save();
