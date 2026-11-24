@@ -45,7 +45,7 @@ public class YetiCollider : MonoBehaviour
             {
                 direction = new Vector2(1, 0);
             }
-            direction = new Vector2(1, 0);
+            //direction = new Vector2(1, 0);
 
             direction.Normalize();
 

@@ -9,6 +9,7 @@ public class Controls : MonoBehaviour
     public float pushOffVelocity = 6f;
     public float pushFriction = 4f;
     private float currentPushSpeed = 0f;
+    public float sideSpeedAdd = 2f;
 
     public bool inputEnabled = true;
     private Rigidbody2D rb;
@@ -37,11 +38,11 @@ public class Controls : MonoBehaviour
         {
             if (Keyboard.current.rightArrowKey.isPressed || Keyboard.current.dKey.isPressed)
             {
-                xInput += speed;
+                xInput += speed + sideSpeedAdd;
             }
             if (Keyboard.current.leftArrowKey.isPressed || Keyboard.current.aKey.isPressed)
             {
-                xInput -= speed;
+                xInput -= speed + sideSpeedAdd;
             }
             if (Keyboard.current.upArrowKey.isPressed || Keyboard.current.wKey.isPressed)
             {
