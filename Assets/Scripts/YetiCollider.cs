@@ -31,6 +31,11 @@ public class YetiCollider : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (skier.transform.position.y < -250)
+        {
+            speed = 0;
+        }
+
         if (skier.transform.position.y < this.transform.position.y + aggressiveDistance)
         {
             if (followPlayer)
