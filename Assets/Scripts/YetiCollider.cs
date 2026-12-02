@@ -17,6 +17,8 @@ public class YetiCollider : MonoBehaviour
     public float aggressiveDistance = 6f;
     private Vector2 direction;
 
+    public GameObject gameOverPanel;
+
     // Behaviors
     public bool followPlayer = false;
     public bool moveDownRight = false;
@@ -26,6 +28,7 @@ public class YetiCollider : MonoBehaviour
     {
         playerControls = skier.GetComponent<Controls>();
         audioSource = GetComponent<AudioSource>();
+        gameOverPanel.SetActive(false);
     }
 
     // Update is called once per frame
@@ -80,6 +83,8 @@ public class YetiCollider : MonoBehaviour
             speed = 0;
 
             Invoke("RestartScene", 3f);
+
+            gameOverPanel.SetActive(true);
         }
     }
     void RestartScene()
